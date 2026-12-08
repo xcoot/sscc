@@ -1,5 +1,5 @@
-#ifndef SCRCPY_OPTIONS_H
-#define SCRCPY_OPTIONS_H
+#ifndef SSCC_OPTIONS_H
+#define SSCC_OPTIONS_H
 
 #include "common.h"
 
@@ -262,7 +262,7 @@ struct sc_port_range {
 
 #define SC_WINDOW_POSITION_UNDEFINED (-0x8000)
 
-struct scrcpy_options {
+struct sscc_options {
     const char *serial;
     const char *crop;
     const char *record_filename;
@@ -375,6 +375,6 @@ struct scrcpy_options {
     bool update_terminal_title;
 };
 
-extern const struct scrcpy_options scrcpy_options_default;
+extern const struct sscc_options sscc_options_default;
 
 #endif

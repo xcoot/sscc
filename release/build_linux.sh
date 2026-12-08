@@ -48,21 +48,21 @@ meson setup "$LINUX_BUILD_DIR" \
     -Dstatic=true
 ninja -C "$LINUX_BUILD_DIR"
 
-# libva is loaded at runtime, so that scrcpy also runs where it is not installed
-if readelf -d "$LINUX_BUILD_DIR/app/scrcpy" | grep -qE 'NEEDED.*libva'
+# libva is loaded at runtime, so that sscc also runs where it is not installed
+if readelf -d "$LINUX_BUILD_DIR/app/sscc" | grep -qE 'NEEDED.*libva'
 then
-    echo "The scrcpy binary must not depend on libva," \
+    echo "The sscc binary must not depend on libva," \
          "functions missing from app/src/vaapi_shim.c:" >&2
-    nm -D --undefined-only "$LINUX_BUILD_DIR/app/scrcpy" \
+    nm -D --undefined-only "$LINUX_BUILD_DIR/app/sscc" \
         | awk '{print $2}' | grep -E '^(va|drm)[A-Z]' >&2
     exit 1
 fi
 
 # Group intermediate outputs into a 'dist' directory
 mkdir -p "$LINUX_BUILD_DIR/dist"
-cp "$LINUX_BUILD_DIR"/app/scrcpy "$LINUX_BUILD_DIR/dist/"
-cp app/data/scrcpy.png "$LINUX_BUILD_DIR/dist/"
+cp "$LINUX_BUILD_DIR"/app/sscc "$LINUX_BUILD_DIR/dist/"
+cp app/data/sscc.png "$LINUX_BUILD_DIR/dist/"
 cp app/data/disconnected.png "$LINUX_BUILD_DIR/dist/"
-cp app/scrcpy.1 "$LINUX_BUILD_DIR/dist/"
+cp app/sscc.1 "$LINUX_BUILD_DIR/dist/"
 cp LICENSE "$LINUX_BUILD_DIR/dist"
 cp -r "$ADB_INSTALL_DIR"/. "$LINUX_BUILD_DIR/dist/"

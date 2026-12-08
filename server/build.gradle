@@ -1,10 +1,10 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace = 'com.genymobile.scrcpy'
+    namespace = 'com.xcoot.sscc'
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.genymobile.scrcpy"
+        applicationId = "com.xcoot.sscc"
         minSdkVersion 21
         targetSdkVersion 36
         versionCode 50001
