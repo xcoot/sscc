@@ -1,10 +1,17 @@
 name: Build
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
       name:
         description: 'Version name (default is ref name)'
+      publish_release:
+        description: 'Publish a GitHub Release'
+        type: boolean
+        default: false
 
 env:
   # $VERSION is used by release scripts
@@ -587,6 +594,8 @@ jobs:
       - package-macos-aarch64
       - package-macos-x86_64
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -644,3 +653,27 @@ jobs:
         with:
           name: sscc-release-${{ env.VERSION }}
           path: release/output
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            printf 'Release **sscc %s** (independent fork of [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy)).\n\n' "${{ env.VERSION }}"
+            printf '### SHA-256 Checksums\n```text\n'
+            cat release/output/SHA256SUMS.txt
+            printf '```\n'
+          } > /tmp/release-notes.md
+          if gh release view "${{ env.VERSION }}" >/dev/null 2>&1; then
+            gh release upload "${{ env.VERSION }}" release/output/* --clobber
+          else
+            extra_args=()
+            if ! git ls-remote --exit-code --tags origin "refs/tags/${{ env.VERSION }}" >/dev/null 2>&1; then
+              extra_args+=(--target "${{ github.sha }}")
+            fi
+            gh release create "${{ env.VERSION }}" release/output/* \
+              "${extra_args[@]}" \
+              --title "sscc ${{ env.VERSION }}" \
+              --notes-file /tmp/release-notes.md
+          fi
