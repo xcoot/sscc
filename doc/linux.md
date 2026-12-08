@@ -1,32 +1,25 @@
-# On Linux
+# sscc on Linux
+
+_`sscc` is a fork of [scrcpy](https://github.com/Genymobile/scrcpy)._
 
 ## Install
 
-### From the official release
+### From the release archive
 
 Download a static build of the [latest release]:
 
- - [`scrcpy-linux-x86_64-v5.0.1.tar.gz`][direct-linux-x86_64] (x86_64)  
+ - [`sscc-linux-x86_64-v5.0.1.tar.gz`][direct-linux-x86_64] (x86_64)  
    <sub>SHA-256: `9f969d30cc574816077edecda65719c1c70b0aee1df1ba5fa00779ac07b8fd6e`</sub>
 
-[latest release]: https://github.com/Genymobile/scrcpy/releases/latest
-[direct-linux-x86_64]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-linux-x86_64-v5.0.1.tar.gz
+[latest release]: https://github.com/xcoot/sscc/releases/latest
+[direct-linux-x86_64]: https://github.com/xcoot/sscc/releases/download/v5.0.1/sscc-linux-x86_64-v5.0.1.tar.gz
 
 and extract it.
 
-
-### From your package manager
-
-<a href="https://repology.org/project/scrcpy/versions"><img src="https://repology.org/badge/vertical-allrepos/scrcpy.svg" alt="Packaging status" align="right"></a>
-
-Scrcpy is packaged in several distributions and package managers:
-
- - Debian/Ubuntu: ~~`apt install scrcpy`~~ _(obsolete version)_
- - Arch Linux: `pacman -S scrcpy`
- - Fedora: `dnf copr enable zeno/scrcpy && dnf install scrcpy`
- - Gentoo: `emerge scrcpy`
- - Snap: ~~`snap install scrcpy`~~ _(obsolete version)_
- - … (see [repology](https://repology.org/project/scrcpy/versions))
+> [!NOTE]
+> Linux distribution package managers (`apt`, `pacman`, `dnf`, `emerge`, `snap`)
+> package upstream `scrcpy`, not `sscc`. To install `sscc`, download a release
+> archive above or build from source below.
 
 
 ### From an install script
@@ -47,8 +40,8 @@ Then clone the repo and execute the installation script
 ([source](/install_release.sh)):
 
 ```bash
-git clone https://github.com/Genymobile/scrcpy
-cd scrcpy
+git clone https://github.com/xcoot/sscc
+cd sscc
 ./install_release.sh
 ```
 
@@ -79,16 +72,16 @@ _Make sure that your device meets the [prerequisites](/README.md#prerequisites).
 Once installed, run from a terminal:
 
 ```bash
-scrcpy
+sscc
 ```
 
 or with arguments (here to disable audio and record to `file.mkv`):
 
 ```bash
-scrcpy --no-audio --record=file.mkv
+sscc --no-audio --record=file.mkv
 ```
 
 Documentation for command line arguments is available:
- - `man scrcpy`
- - `scrcpy --help`
- - on [github](/README.md)
+ - `man sscc`
+ - `sscc --help`
+ - on [GitHub](/README.md)

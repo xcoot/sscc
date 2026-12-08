@@ -658,7 +658,7 @@ sc_screen_init(struct sc_screen *screen,
 
     screen->icon_tex = NULL;
     screen->is_icon_active = false;
-    SDL_Surface *icon = sc_icon_load(SC_ICON_FILENAME_SCRCPY);
+    SDL_Surface *icon = sc_icon_load(SC_ICON_FILENAME_SSCC);
     if (icon) {
         if (!SDL_SetWindowIcon(screen->window, icon)) {
             LOGW("Could not set window icon: %s", SDL_GetError());

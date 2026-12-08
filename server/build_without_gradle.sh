@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# This script generates the scrcpy binary "manually" (without gradle).
+# This script generates the sscc binary "manually" (without gradle).
 #
 # Adapt Android platform and build tools versions (via ANDROID_PLATFORM and
 # ANDROID_BUILD_TOOLS environment variables).
@@ -11,8 +11,8 @@
 
 set -e
 
-SCRCPY_DEBUG=false
-SCRCPY_VERSION_NAME=5.0.1
+SSCC_DEBUG=false
+SSCC_VERSION_NAME=5.0.1
 
 PLATFORM=${ANDROID_PLATFORM:-36}
 BUILD_TOOLS=${ANDROID_BUILD_TOOLS:-36.0.0}
@@ -23,7 +23,7 @@ BUILD_DIR="$(realpath ${BUILD_DIR:-build_manual})"
 CLASSES_DIR="$BUILD_DIR/classes"
 GEN_DIR="$BUILD_DIR/gen"
 SERVER_DIR=$(dirname "$0")
-SERVER_BINARY=scrcpy-server
+SERVER_BINARY=sscc-server
 ANDROID_JAR="$PLATFORM_TOOLS/android.jar"
 ANDROID_AIDL="$PLATFORM_TOOLS/framework.aidl"
 LAMBDA_JAR="$BUILD_TOOLS_DIR/core-lambda-stubs.jar"
@@ -34,14 +34,14 @@ echo "Build dir: $BUILD_DIR"
 
 rm -rf "$CLASSES_DIR" "$GEN_DIR" "$BUILD_DIR/$SERVER_BINARY" classes.dex
 mkdir -p "$CLASSES_DIR"
-mkdir -p "$GEN_DIR/com/genymobile/scrcpy"
+mkdir -p "$GEN_DIR/com/xcoot/sscc"
 
-<< EOF cat > "$GEN_DIR/com/genymobile/scrcpy/BuildConfig.java"
-package com.genymobile.scrcpy;
+<< EOF cat > "$GEN_DIR/com/xcoot/sscc/BuildConfig.java"
+package com.xcoot.sscc;
 
 public final class BuildConfig {
-  public static final boolean DEBUG = $SCRCPY_DEBUG;
-  public static final String VERSION_NAME = "$SCRCPY_VERSION_NAME";
+  public static final boolean DEBUG = $SSCC_DEBUG;
+  public static final String VERSION_NAME = "$SSCC_VERSION_NAME";
 }
 EOF
 
@@ -58,16 +58,16 @@ FAKE_SRC=( \
 )
 
 SRC=( \
-    com/genymobile/scrcpy/*.java \
-    com/genymobile/scrcpy/audio/*.java \
-    com/genymobile/scrcpy/control/*.java \
-    com/genymobile/scrcpy/device/*.java \
-    com/genymobile/scrcpy/display/*.java \
-    com/genymobile/scrcpy/model/*.java \
-    com/genymobile/scrcpy/opengl/*.java \
-    com/genymobile/scrcpy/util/*.java \
-    com/genymobile/scrcpy/video/*.java \
-    com/genymobile/scrcpy/wrappers/*.java \
+    com/xcoot/sscc/*.java \
+    com/xcoot/sscc/audio/*.java \
+    com/xcoot/sscc/control/*.java \
+    com/xcoot/sscc/device/*.java \
+    com/xcoot/sscc/display/*.java \
+    com/xcoot/sscc/model/*.java \
+    com/xcoot/sscc/opengl/*.java \
+    com/xcoot/sscc/util/*.java \
+    com/xcoot/sscc/video/*.java \
+    com/xcoot/sscc/wrappers/*.java \
 )
 
 CLASSES=()

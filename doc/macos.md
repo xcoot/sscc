@@ -1,48 +1,37 @@
-# On macOS
+# sscc on macOS
+
+_`sscc` is a fork of [scrcpy](https://github.com/Genymobile/scrcpy)._
 
 ## Install
 
-### From the official release
+### From the release archive
 
 Download a static build of the [latest release]:
 
- - [`scrcpy-macos-aarch64-v5.0.1.tar.gz`][direct-macos-aarch64] (aarch64)  
+ - [`sscc-macos-aarch64-v5.0.1.tar.gz`][direct-macos-aarch64] (aarch64)  
    <sub>SHA-256: `33611e51977a8289e2e124b220f727895181ef2eb9060e0987a4dc2db9cf0d6b`</sub>
- - [`scrcpy-macos-x86_64-v5.0.1.tar.gz`][direct-macos-x86_64] (x86_64)  
+ - [`sscc-macos-x86_64-v5.0.1.tar.gz`][direct-macos-x86_64] (x86_64)  
    <sub>SHA-256: `31a5467a9e907f162b093267cbbab1276b15c6e709c2ea8159566a8d165beb50`</sub>
 
-[latest release]: https://github.com/Genymobile/scrcpy/releases/latest
-[direct-macos-aarch64]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-macos-aarch64-v5.0.1.tar.gz
-[direct-macos-x86_64]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-macos-x86_64-v5.0.1.tar.gz
+[latest release]: https://github.com/xcoot/sscc/releases/latest
+[direct-macos-aarch64]: https://github.com/xcoot/sscc/releases/download/v5.0.1/sscc-macos-aarch64-v5.0.1.tar.gz
+[direct-macos-x86_64]: https://github.com/xcoot/sscc/releases/download/v5.0.1/sscc-macos-x86_64-v5.0.1.tar.gz
 
 and extract it.
 
-
-### From a package manager
-
-Scrcpy is available in [Homebrew]:
-
-```bash
-brew install scrcpy
-```
+You need `adb`, accessible from your `PATH`. If you don't have it yet, you can
+install it via [Homebrew]:
 
 [Homebrew]: https://brew.sh/
-
-You need `adb`, accessible from your `PATH`. If you don't have it yet:
 
 ```bash
 brew install --cask android-platform-tools
 ```
 
-Alternatively, Scrcpy is also available in [MacPorts], which sets up `adb` for you:
-
-```bash
-sudo port install scrcpy
-```
-
-[MacPorts]: https://www.macports.org/
-
-_See [build.md](build.md) to build and install the app manually._
+> [!NOTE]
+> Homebrew (`brew install scrcpy`) and MacPorts (`sudo port install scrcpy`)
+> distribute upstream `scrcpy`, not `sscc`. To install `sscc`, download a
+> release archive above or [build from source](build.md).
 
 
 ## Run
@@ -52,16 +41,16 @@ _Make sure that your device meets the [prerequisites](/README.md#prerequisites).
 Once installed, run from a terminal:
 
 ```bash
-scrcpy
+sscc
 ```
 
 or with arguments (here to disable audio and record to `file.mkv`):
 
 ```bash
-scrcpy --no-audio --record=file.mkv
+sscc --no-audio --record=file.mkv
 ```
 
 Documentation for command line arguments is available:
- - `man scrcpy`
- - `scrcpy --help`
- - on [github](/README.md)
+ - `man sscc`
+ - `sscc --help`
+ - on [GitHub](/README.md)

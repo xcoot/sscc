@@ -1,6 +1,7 @@
-# Build scrcpy
+# Build sscc
 
-Here are the instructions to build _scrcpy_ (client and server).
+Here are the instructions to build _sscc_ (client and server), a fork of
+[scrcpy](https://github.com/Genymobile/scrcpy).
 
 If you just want to build and install the latest release, follow the simplified
 process described in [doc/linux.md](linux.md).
@@ -28,7 +29,7 @@ the following files to a directory accessible from your `PATH`:
  - `AdbWinApi.dll`
  - `AdbWinUsbApi.dll`
 
-It is also available in scrcpy releases.
+It is also available in `sscc` releases.
 
 The client requires [FFmpeg] and [SDL]. Just follow the instructions.
 
@@ -107,7 +108,7 @@ sudo apt install openjdk-17-jdk
 Then generate the releases:
 
 ```bash
-./release.sh
+./release/release.sh
 ```
 
 It will generate win32 and win64 releases into `dist/`.
@@ -184,7 +185,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 ### Docker
 
-See [pierlon/scrcpy-docker](https://github.com/pierlon/scrcpy-docker).
+See [pierlon/scrcpy-docker](https://github.com/pierlon/scrcpy-docker) for an
+example Docker setup for upstream `scrcpy`.
 
 
 ## Common steps
@@ -192,8 +194,8 @@ See [pierlon/scrcpy-docker](https://github.com/pierlon/scrcpy-docker).
 **As a non-root user**, clone the project:
 
 ```bash
-git clone https://github.com/Genymobile/scrcpy
-cd scrcpy
+git clone https://github.com/xcoot/sscc
+cd sscc
 ```
 
 
@@ -237,17 +239,17 @@ install` must be run as root)._
 
 #### Option 2: Use prebuilt server
 
- - [`scrcpy-server-v5.0.1`][direct-scrcpy-server]  
+ - [`sscc-server-v5.0.1`][direct-sscc-server]  
    <sub>SHA-256: `764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536`</sub>
 
-[direct-scrcpy-server]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-server-v5.0.1
+[direct-sscc-server]: https://github.com/xcoot/sscc/releases/download/v5.0.1/sscc-server-v5.0.1
 
 Download the prebuilt server somewhere, and specify its path during the Meson
 configuration:
 
 ```bash
 meson setup x --buildtype=release --strip -Db_lto=true \
-    -Dprebuilt_server=/path/to/scrcpy-server
+    -Dprebuilt_server=/path/to/sscc-server
 ninja -Cx  # DO NOT RUN AS ROOT
 ```
 
@@ -264,7 +266,7 @@ The server only works with a matching client version (this server works with the
 
 ### Install
 
-After a successful build, you can install _scrcpy_ on the system:
+After a successful build, you can install _sscc_ on the system:
 
 ```bash
 sudo ninja -Cx install    # without sudo on Windows
@@ -272,20 +274,20 @@ sudo ninja -Cx install    # without sudo on Windows
 
 This installs several files:
 
- - `/usr/local/bin/scrcpy` (main app)
- - `/usr/local/share/scrcpy/scrcpy-server` (server to push to the device)
- - `/usr/local/share/man/man1/scrcpy.1` (manpage)
- - `/usr/local/share/icons/hicolor/256x256/apps/scrcpy.png` (app icon)
+ - `/usr/local/bin/sscc` (main app)
+ - `/usr/local/share/sscc/sscc-server` (server to push to the device)
+ - `/usr/local/share/man/man1/sscc.1` (manpage)
+ - `/usr/local/share/icons/hicolor/256x256/apps/sscc.png` (app icon)
  - `/usr/local/share/icons/hicolor/256x256/apps/disconnected.png` (device
    disconnected icon)
- - `/usr/local/share/zsh/site-functions/_scrcpy` (zsh completion)
- - `/usr/local/share/bash-completion/completions/scrcpy` (bash completion)
- - `/usr/local/share/applications/scrcpy.desktop` (app-without-console desktop
+ - `/usr/local/share/zsh/site-functions/_sscc` (zsh completion)
+ - `/usr/local/share/bash-completion/completions/sscc` (bash completion)
+ - `/usr/local/share/applications/sscc.desktop` (app-without-console desktop
    entry file)
- - `/usr/local/share/applications/scrcpy-console.desktop` (app-with-console
+ - `/usr/local/share/applications/sscc-console.desktop` (app-with-console
    desktop entry file)
 
-You can then run `scrcpy`.
+You can then run `sscc`.
 
 
 ### Uninstall
